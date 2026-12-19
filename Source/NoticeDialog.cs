@@ -51,5 +51,5 @@ public sealed class NoticeDialog : Window
 		Content = layout;
 	}
 
-	public static bool Show(Window? owner, string message, string? accept = null, string reject = "Cancel") => new NoticeDialog(owner, message, accept, reject).ShowDialog() == true;
+	public static bool Show(Window? owner, string message, string? accept = null, string reject = "Cancel") => App.ShowDialog(new NoticeDialog(owner, message, accept, reject));
 }

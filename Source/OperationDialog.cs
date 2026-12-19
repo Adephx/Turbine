@@ -120,7 +120,7 @@ public sealed class OperationDialog : Window
 		}
 
 		Loaded += (_, _) => running = Execute();
-		ShowDialog();
+		App.ShowDialog(this);
 		if (running != null)
 			await running;
 	}

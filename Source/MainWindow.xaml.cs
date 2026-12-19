@@ -279,7 +279,7 @@ public partial class MainWindow : Window
 		};
 		try
 		{
-			settingsDialog.ShowDialog();
+			App.ShowDialog(settingsDialog);
 		}
 		finally
 		{
@@ -693,7 +693,7 @@ public partial class MainWindow : Window
 		{
 			Owner = this
 		};
-		dialog.ShowDialog();
+		App.ShowDialog(dialog);
 		return dialog.Saved;
 	}
 

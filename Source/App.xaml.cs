@@ -6,6 +6,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Interop;
 using System.Windows.Threading;
 using Microsoft.Win32.SafeHandles;
 
@@ -56,6 +57,13 @@ public partial class App : Application
 			return;
 		foreach (var command in new[] { SystemCommands.CloseWindowCommand, SystemCommands.MinimizeWindowCommand, SystemCommands.MaximizeWindowCommand, SystemCommands.RestoreWindowCommand })
 			window.CommandBindings.Add(new CommandBinding(command, ExecuteCaptionCommand, CanExecuteCaptionCommand));
+	}
+
+	internal static bool ShowDialog(Window dialog)
+	{
+		// Apply WindowChrome before WPF measures and centers the dialog.
+		new WindowInteropHelper(dialog).EnsureHandle();
+		return dialog.ShowDialog() == true;
 	}
 
 	private static void CanExecuteCaptionCommand(object sender, CanExecuteRoutedEventArgs e)
